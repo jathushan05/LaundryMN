@@ -1,0 +1,121 @@
+/* AquaClean glassmorphism theme: sky-blue gradient, frosted sidebar, translucent cards.
+   Loaded last so it overrides theme.css / workspace.css. */
+:root{
+  --g-ink:#16243b; --g-muted:#5d7490;
+  --g-card:rgba(255,255,255,.52); --g-card-strong:rgba(255,255,255,.78);
+  --g-border:rgba(255,255,255,.7);
+  --g-shadow:0 14px 34px -20px rgba(36,92,160,.45);
+  --g-radius:22px;
+}
+
+/* ---------- Background ---------- */
+html{background:#cfe6fa}
+body{
+  color:var(--g-ink);
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(255,255,255,.85), rgba(255,255,255,0) 62%),
+    radial-gradient(700px 480px at 8% 88%, rgba(120,180,240,.55), rgba(120,180,240,0) 65%),
+    linear-gradient(118deg,#8ec4f1 0%,#b4d8f6 28%,#d3e8fa 58%,#e7f2fc 100%);
+  background-attachment:fixed;
+}
+body:before{opacity:.025}
+
+/* ---------- Frosted floating sidebar ---------- */
+.sidebar{
+  inset:14px auto 14px 14px; width:calc(var(--sb-w) - 14px);
+  background:rgba(255,255,255,.34); border:1px solid var(--g-border); border-radius:28px;
+  backdrop-filter:blur(24px) saturate(1.5); -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  box-shadow:0 24px 56px -26px rgba(36,92,160,.5), inset 0 1px 0 rgba(255,255,255,.8);
+  color:var(--g-muted); padding:22px 14px;
+}
+.sidebar:before,.sidebar:after{content:none!important}
+.sidebar-orb{display:none}
+.sidebar .brand,.sidebar .brand strong{color:var(--g-ink)}
+.sidebar .brand small{color:var(--g-muted)}
+.sidebar .brand-mark{width:44px;height:44px;border-radius:14px;font-size:20px;background:linear-gradient(145deg,#6fb0ff,#2f6fdc);color:#fff;box-shadow:0 8px 18px -8px rgba(47,111,220,.8)}
+.sidebar .brand strong{font-size:18px}
+.sidebar .brand small{font-size:12px}
+.sidebar-role{background:rgba(255,255,255,.55);color:#2358b8;border:1px solid var(--g-border);border-radius:14px}
+.sidebar .nav-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#6f86a4;padding:18px 14px 6px}
+.sidebar-nav{gap:4px;padding-bottom:8px}
+.sidebar-nav>a{flex:0 0 auto;max-height:none;min-height:0;padding:12px 14px;gap:13px;font-size:14.5px;font-weight:600;color:#3a516e;border-radius:15px}
+.sidebar-nav>a i{font-size:19px;width:22px;flex:0 0 22px}
+.sidebar-nav>a:hover{background:rgba(255,255,255,.5);color:#1f4fa8}
+.sidebar-nav>a.active{background:var(--g-card-strong);color:var(--g-ink);box-shadow:0 8px 20px -12px rgba(36,92,160,.55), inset 0 0 0 1px rgba(255,255,255,.9)}
+.sidebar-nav>a.active i{color:#2f6fdc}
+@media(min-width:992px){
+  .app-main{margin-left:calc(var(--sb-w) + 8px)}
+  html.sidebar-hidden .sidebar{transform:translateX(-125%)}
+}
+
+/* ---------- Topbar + search pill ---------- */
+.topbar.navbar.bg-white{background:transparent!important;border:0!important;backdrop-filter:none!important;gap:0}
+.sidebar-toggle{background:var(--g-card);border:1px solid var(--g-border);border-radius:14px;backdrop-filter:blur(12px)}
+.sidebar-toggle:hover{background:var(--g-card-strong)}
+.glass-search{position:relative;flex:1 1 280px;max-width:560px;margin:0 18px}
+.glass-search i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#6f86a4;font-size:15px;pointer-events:none}
+.glass-search input{width:100%;height:46px;padding:0 18px 0 42px;border:1px solid var(--g-border);border-radius:16px;background:var(--g-card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--g-ink);font-size:14px;box-shadow:var(--g-shadow);outline:0;transition:background .2s,box-shadow .2s}
+.glass-search input::placeholder{color:#6f86a4}
+.glass-search input:focus{background:var(--g-card-strong);box-shadow:0 0 0 3px rgba(47,111,220,.18),var(--g-shadow)}
+.topbar .btn-light,.topbar .btn-outline-secondary{background:var(--g-card);border:1px solid var(--g-border);color:#3a516e;border-radius:12px}
+.avatar{box-shadow:0 6px 14px -6px rgba(47,111,220,.7)}
+.app-main>footer{background:transparent!important;border-top:1px solid rgba(255,255,255,.55)!important;color:var(--g-muted)}
+
+/* ---------- Glass cards ---------- */
+.panel,.form-panel,.receipt,.filter-bar{background:var(--g-card)!important;border:1px solid var(--g-border)!important;border-radius:var(--g-radius)!important;box-shadow:var(--g-shadow)!important;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.stat-card{background:var(--g-card)!important;border:1px solid var(--g-border)!important;border-radius:20px!important;box-shadow:var(--g-shadow)!important;min-height:0}
+.stat-card small{text-transform:uppercase;letter-spacing:.09em;font-size:10.5px;font-weight:600;color:var(--g-muted)}
+.stat-card strong{font-size:28px;font-weight:650;letter-spacing:-.03em;color:var(--g-ink)}
+.stat-card .money{font-size:21px}
+.stat-card .stat-icon{background:rgba(255,255,255,.85)!important;color:#2f6fdc!important;border-radius:14px;box-shadow:0 6px 14px -8px rgba(36,92,160,.6)}
+.insight-card{border-radius:20px!important;box-shadow:var(--g-shadow)!important;border-color:var(--g-border)!important}
+.insight-card.danger{background:rgba(255,226,231,.62)!important;color:#b8283e}
+.insight-card.blue{background:rgba(222,238,255,.7)!important;color:#1f5fc0}
+.insight-card.amber{background:rgba(255,243,214,.7)!important;color:#966000}
+.review-card,.order-item-row,.feedback-item,.moderation-form{background:rgba(255,255,255,.55)!important;border-radius:16px!important}
+
+.panel-header h2{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--g-muted)}
+.panel-header small{color:#7c91ab}
+.panel-header a{font-size:12.5px;color:var(--g-muted);font-weight:500}
+.panel-header a:hover{color:#1f4fa8}
+.page-heading{color:var(--g-ink);font-weight:700}
+.page-heading+p,.text-secondary{color:var(--g-muted)!important}
+
+/* ---------- Tables, badges, forms ---------- */
+.table{--bs-table-bg:transparent;--bs-table-hover-bg:rgba(255,255,255,.45);--bs-table-color:var(--g-ink)}
+.table thead th{background:transparent;color:#6f86a4;font-weight:600;letter-spacing:.06em;border-bottom:1px solid rgba(255,255,255,.8)}
+.table>:not(caption)>*>*{border-bottom-color:rgba(255,255,255,.7);background-color:transparent}
+.table tbody tr:hover{background:rgba(255,255,255,.4)}
+.status-badge{background:rgba(255,255,255,.6)!important;border:1.5px solid currentColor;padding:4px 12px;font-weight:600;letter-spacing:.02em}
+.form-control,.form-select{background:rgba(255,255,255,.62);border:1px solid var(--g-border);border-radius:14px}
+.form-control:focus,.form-select:focus{background:rgba(255,255,255,.9)}
+.btn{border-radius:13px}
+.btn-primary{background:linear-gradient(145deg,#4a8cf0,#2f6fdc);border-color:transparent;box-shadow:0 10px 20px -12px rgba(47,111,220,.9)}
+.btn-light,.btn-outline-primary{background:var(--g-card);border-color:var(--g-border)}
+.stack-item:hover{background:rgba(255,255,255,.5)}
+.stack-icon{background:rgba(255,255,255,.8)}
+.empty-state>i{color:#7fa3d0}
+
+/* ---------- Dashboard extras: revenue sparkline + trend ---------- */
+.stat-card.has-spark{flex-wrap:wrap;row-gap:6px}
+.stat-spark{flex:1 0 100%;height:36px;margin-top:2px}
+.stat-spark svg{display:block;width:100%;height:100%;overflow:visible}
+.stat-spark .spark-line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:sparkDraw 1.4s ease .3s forwards}
+.stat-spark .spark-dot{animation:sparkPop .3s ease 1.5s backwards}
+.stat-spark.up .spark-line{stroke:#12a66a} .stat-spark.up .spark-dot{fill:#12a66a}
+.stat-spark.down .spark-line{stroke:#e5484d} .stat-spark.down .spark-dot{fill:#e5484d}
+.stat-trend{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:0;text-transform:none}
+.stat-trend.up{color:#0c9a60} .stat-trend.down{color:#e5484d}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+@keyframes sparkPop{from{opacity:0;transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){.stat-spark .spark-line{animation:none;stroke-dashoffset:0}.stat-spark .spark-dot{animation:none}}
+
+@media(max-width:991.98px){
+  .sidebar{inset:0 auto 0 0;width:var(--sb-w);border-radius:0 28px 28px 0;background:rgba(235,244,254,.9)}
+  .glass-search{margin:0 10px}
+}
+@media(max-width:575.98px){.glass-search{display:none}}
+@media print{body{background:#fff}.panel,.stat-card{background:#fff!important;backdrop-filter:none}}
+
+/* remove legacy accent bar / dot on the active nav item */
+.sidebar-nav a.active:before,.sidebar-nav a.active:after{content:none!important;display:none!important}

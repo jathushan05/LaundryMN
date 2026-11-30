@@ -1,0 +1,76 @@
+/* Dashboard 3D layer: hero washing machine, tilting cards, scroll flip-in.
+   Everything is additive; with JS off or reduced motion the page looks as before. */
+
+/* ---------- Hero 3D washing machine ---------- */
+.dash-hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+.hero-3d { flex:1 1 180px; display:flex; justify-content:center; min-height:150px; perspective:700px; position:relative; }
+.hero-3d::after { content:""; position:absolute; bottom:4px; left:50%; width:96px; height:14px; margin-left:-48px; border-radius:50%; background:rgba(20,36,61,.22); filter:blur(6px); animation:mShadow 6s ease-in-out infinite; }
+.m-sway { width:110px; height:130px; transform-style:preserve-3d; animation:mSway 6s ease-in-out infinite; }
+.machine { position:relative; width:110px; height:130px; transform-style:preserve-3d; transform:rotateX(-10deg) rotateY(var(--m-ry,0deg)); transition:transform .25s ease-out; }
+.m-face { position:absolute; backface-visibility:hidden; }
+.m-front, .m-back { width:110px; height:130px; left:0; top:0; border-radius:12px; }
+.m-front { transform:translateZ(40px); background:linear-gradient(160deg,#ffffff,#e4eefd); box-shadow:inset 0 0 0 2px #cfdff6; }
+.m-back { transform:rotateY(180deg) translateZ(40px); background:#c9dcf8; }
+.m-left, .m-right { width:80px; height:130px; left:15px; top:0; background:linear-gradient(90deg,#d3e3fa,#bcd3f3); }
+.m-left { transform:rotateY(-90deg) translateZ(55px); }
+.m-right { transform:rotateY(90deg) translateZ(55px); }
+.m-top { width:110px; height:80px; left:0; top:25px; transform:rotateX(90deg) translateZ(65px); background:linear-gradient(180deg,#ffffff,#e4eefd); border-radius:8px; }
+.m-panel { position:absolute; top:8px; left:10px; right:10px; height:20px; border-radius:8px; background:#14243d; display:flex; align-items:center; gap:6px; padding:0 8px; }
+.m-knob { width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#7db2f5,#2f6fdc); box-shadow:0 0 0 2px #fff2; animation:mKnob 5s ease-in-out infinite; }
+.m-dot { width:5px; height:5px; border-radius:50%; background:#34d399; margin-left:auto; animation:mBlink 1.4s steps(2) infinite; }
+.m-dot + .m-dot { margin-left:0; background:#fcd34d; animation-delay:.7s; }
+.m-door { position:absolute; left:50%; top:63px; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:50%; background:#14243d; padding:6px; box-shadow:0 3px 8px rgba(20,36,61,.35); transform-style:preserve-3d; }
+.m-glass { position:relative; width:100%; height:100%; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 35% 30%,#c9e4ff,#5aa2f0 70%); }
+.m-water { position:absolute; left:-20%; right:-20%; bottom:-10%; height:62%; background:linear-gradient(180deg,#8cc4ff,#2f6fdc); border-radius:42%; animation:mWave 2.4s ease-in-out infinite alternate; opacity:.9; }
+.m-drum { position:absolute; inset:0; animation:mSpin 3.2s linear infinite; }
+.m-cloth { position:absolute; width:22px; height:14px; border-radius:6px; }
+.m-cloth.a { top:14px; left:10px; background:#fcd34d; transform:rotate(20deg); }
+.m-cloth.b { top:36px; left:36px; background:#f87171; transform:rotate(-30deg); }
+.m-cloth.c { top:40px; left:8px; background:#fff; transform:rotate(60deg); }
+.m-bubble { position:absolute; bottom:6px; width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.8); animation:mBubble 2.8s ease-in infinite; }
+.m-bubble:nth-child(1) { left:22%; }
+.m-bubble:nth-child(2) { left:48%; animation-delay:.9s; width:5px; height:5px; }
+.m-bubble:nth-child(3) { left:70%; animation-delay:1.7s; }
+.m-shine { position:absolute; inset:0; border-radius:50%; background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 45%); pointer-events:none; }
+
+@keyframes mSway { 0%,100%{transform:rotateY(-22deg)} 50%{transform:rotateY(22deg)} }
+@keyframes mShadow { 0%,100%{transform:scaleX(.9)} 50%{transform:scaleX(1.1)} }
+@keyframes mSpin { to{transform:rotate(360deg)} }
+@keyframes mWave { from{transform:translateX(-4px) rotate(-3deg)} to{transform:translateX(4px) rotate(3deg)} }
+@keyframes mBubble { 0%{transform:translateY(0) scale(.6);opacity:0} 20%{opacity:.9} 100%{transform:translateY(-46px) scale(1.1);opacity:0} }
+@keyframes mKnob { 0%,100%{transform:rotate(-40deg)} 50%{transform:rotate(60deg)} }
+@keyframes mBlink { 50%{opacity:.25} }
+
+/* ---------- Tilt cards (stat cards, insight cards, panels) ---------- */
+.d3-tilt { transform-style:preserve-3d; transform:perspective(900px) translateY(var(--ty,0px)) translateZ(var(--tz,0px)) rotateX(calc(var(--rx,0deg) + var(--rv,0deg))) rotateY(var(--ry,0deg)); transition:transform .28s cubic-bezier(.3,.7,.2,1), opacity .6s ease; will-change:transform; }
+.d3-tilt.is-hover { transition:transform .08s linear, opacity .6s ease; --tz:14px; }
+.d3-tilt.panel.is-hover, .d3-tilt.panel { --tz:0px; }
+.d3-tilt > .stat-card, .d3-tilt > .insight-card { position:relative; transform-style:preserve-3d; }
+.d3-tilt.is-hover > .stat-card, .d3-tilt.is-hover > .insight-card, .d3-tilt.stat-card.is-hover { box-shadow:0 18px 32px -14px rgba(30,58,110,.45); }
+.d3-tilt .stat-icon, .d3-tilt.insight-card > i { transform:translateZ(0); transition:transform .28s cubic-bezier(.3,.7,.2,1); }
+.d3-tilt.is-hover .stat-icon, .d3-tilt.is-hover > .insight-card > i, .d3-tilt.insight-card.is-hover > i { transform:translateZ(34px) scale(1.08); }
+.d3-tilt.is-hover .stat-card strong, .d3-tilt.stat-card.is-hover strong { transform:translateZ(18px); }
+.stat-card strong { transition:transform .28s cubic-bezier(.3,.7,.2,1); display:block; }
+.d3-tilt.stat-card, .d3-tilt.insight-card { position:relative; }
+
+/* moving glare */
+.d3-tilt > .stat-card::after, .d3-tilt > .insight-card::after, .d3-tilt.stat-card::after, .d3-tilt.insight-card::after, .d3-tilt.panel::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .25s ease;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.55), rgba(255,255,255,0) 55%); }
+.d3-tilt.panel { position:relative; }
+.d3-tilt.is-hover > .stat-card::after, .d3-tilt.is-hover > .insight-card::after, .d3-tilt.stat-card.is-hover::after, .d3-tilt.insight-card.is-hover::after, .d3-tilt.panel.is-hover::after { opacity:1; }
+
+/* ---------- Scroll flip-in ---------- */
+.d3-reveal { opacity:0; --rv:16deg; --ty:34px; }
+.d3-reveal.in { opacity:1; --rv:0deg; --ty:0px; transition:transform .75s cubic-bezier(.2,.8,.2,1), opacity .6s ease; }
+
+.dash-3d-stage { perspective:1400px; }
+
+/* ---------- Fallbacks ---------- */
+@media (max-width:991.98px) { .hero-3d { display:none; } }
+@media (hover:none) { .d3-tilt.is-hover { transform:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .m-sway, .m-drum, .m-water, .m-bubble, .m-knob, .m-dot, .hero-3d::after { animation:none !important; }
+  .m-sway { transform:rotateY(-18deg); }
+  .d3-tilt, .d3-reveal { transform:none !important; opacity:1 !important; transition:none !important; }
+}
