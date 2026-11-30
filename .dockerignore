@@ -1,0 +1,9 @@
+target/
+.git/
+.idea/
+database/.vscode/
+__MACOSX/
+*.iml
+.DS_Store
+*.log
+.env
